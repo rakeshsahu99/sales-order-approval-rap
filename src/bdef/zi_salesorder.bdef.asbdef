@@ -1,0 +1,46 @@
+managed implementation in class zbp_i_salesorder unique;
+strict(2);
+with draft;
+
+define behavior for ZI_SalesOrder alias SalesOrder
+persistent table zsalesorder
+draft table zsalesorder_d
+lock master
+authorization master(instance)
+etag master LocalLastChanged
+{
+  create;
+  update;
+  delete;
+
+  field(readonly) OrderId, CreatedBy, CreatedAt, Status;
+
+  action ( features : instance ) approve result [1] $self;
+  action ( features : instance ) reject  result [1] $self;
+
+  determination setInitialStatus on modify { create; }
+  determination flagForApproval on modify { field OrderAmount; }
+
+  validation validateAmount on save { create; update; field OrderAmount; }
+  validation validateApprovalState on save { field Status; }
+
+  mapping for zsalesorder
+  {
+    OrderId             = order_id;
+    OrderNumber         = order_number;
+    CustomerId          = customer_id;
+    CustomerName        = customer_name;
+    Region              = region;
+    SalesRep            = sales_rep;
+    OrderAmount         = order_amount;
+    Currency            = currency;
+    OrderDate           = order_date;
+    Status              = status;
+    LocalLastChangedAt  = local_last_changed_at;
+    LocalLastChanged    = local_last_changed;
+    CreatedBy           = created_by;
+    CreatedAt           = created_at;
+    LastChangedBy       = last_changed_by;
+    LastChangedAt       = last_changed_at;
+  }
+}

@@ -1,0 +1,18 @@
+@EndUserText.label: 'Authorization: Sales Order'
+@MappingRole: true
+define role Z_SalesOrder_AuthCheck {
+
+  // Rule 1 — a sales rep always sees their own orders, no PFCG object needed.
+  grant select on ZC_SalesOrder
+    where SalesRep = $session.user;
+
+  // Rule 2 (stretch goal) — a manager sees every order in the region(s)
+  // they're authorized for. Requires a custom authorization object
+  // Z_SALES_REG with field REGION and activities 01/02/03, assigned to
+  // manager PFCG roles with the regions they own.
+  grant select on ZC_SalesOrder
+    where Region = aspect pfcg_auth( Z_SALES_REG, REGION, actvt = '03' );
+
+  // Multiple grant statements in one role are combined with OR, so a user
+  // who is both a rep and holds the manager auth object gets the union.
+}

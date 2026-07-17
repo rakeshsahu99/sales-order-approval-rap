@@ -1,0 +1,18 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Sales Order',
+    typeNamePlural: 'Sales Orders'
+  },
+  identification: [
+    { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve', position: 10 },
+    { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject',  position: 20 }
+  ],
+  lineItem: [
+    { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve', position: 100 },
+    { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject',  position: 110 }
+  ]
+}
+annotate view ZC_SalesOrder with
+{
+}

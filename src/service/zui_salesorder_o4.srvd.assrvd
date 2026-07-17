@@ -1,0 +1,6 @@
+@EndUserText.label: 'Sales Order - Transactional Service'
+define service ZUI_SALESORDER_O4 {
+  expose ZC_SalesOrder as SalesOrder;
+  expose ZI_RegionVH   as RegionVH;
+  expose ZI_StatusVH   as StatusVH;
+}

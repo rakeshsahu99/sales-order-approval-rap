@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sales Order - Analytical Service'
+define service ZUI_SALESORDER_ANALYTICS_O4 {
+  expose ZC_SalesOrderAnalytics as SalesOrderAnalytics;
+}
